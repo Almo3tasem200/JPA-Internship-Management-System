@@ -32,4 +32,15 @@ public class InternProject {
     @OneToMany(mappedBy = "internProject", cascade = CascadeType.ALL)
     private List<Submission> submissions = new ArrayList<>();
 
+    public Project getProject() {
+        return project;
+    }
+
+    public Intern getIntern() {
+        return intern;
+    }
+
+    public LocalDate getAssignedAt() {
+        return assignedAt;
+    }
 }

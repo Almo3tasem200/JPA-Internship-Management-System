@@ -13,10 +13,10 @@ public class Mentor {
     @Column(name = "mentorid")
     private int mentorId;
 
-    @Column(name = "mentorname",nullable = false)
+    @Column(name = "mentorname", nullable = false)
     private String mentorName;
 
-    @Column(name = "mentoremail",nullable = false, unique = true)
+    @Column(name = "mentoremail", nullable = false, unique = true)
     private String mentorEmail;
 
     @OneToMany(mappedBy = "mentor", cascade = CascadeType.ALL)

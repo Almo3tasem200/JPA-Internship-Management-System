@@ -18,6 +18,18 @@ public class Project {
     @Column(name = "projectname", nullable = false, unique = true)
     private String projectName;
 
+    public int getProjectId() {
+        return projectId;
+    }
+
+    public String getProjectName() {
+        return projectName;
+    }
+
+    public ProjectStatus getStatus() {
+        return status;
+    }
+
 
     public enum ProjectStatus {
         planned,

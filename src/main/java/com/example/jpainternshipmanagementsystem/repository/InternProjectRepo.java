@@ -1,6 +1,5 @@
 package com.example.jpainternshipmanagementsystem.repository;
 
-import com.example.jpainternshipmanagementsystem.entity.Intern;
 import com.example.jpainternshipmanagementsystem.entity.InternProject;
 import com.example.jpainternshipmanagementsystem.entity.Project;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -10,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 import java.time.LocalDate;
 import java.util.List;
 
-public interface InternProjectRepo extends JpaRepository<InternProject, Integer>{
+public interface InternProjectRepo extends JpaRepository<InternProject, Integer> {
 
 
     // all projects assigned to a given intern
@@ -27,15 +26,12 @@ public interface InternProjectRepo extends JpaRepository<InternProject, Integer>
     List<Project> findProjectByInternName(@Param("internName") String internName);
 
 
-
     @Query("select ip from InternProject ip join fetch ip.intern join fetch ip.project where ip.assignedAt >= :assigned_at")
-    List<InternProject> findInternProjectByAssignedAt(@Param("assigned_at")LocalDate assigned_at);
+    List<InternProject> findInternProjectByAssignedAt(@Param("assigned_at") LocalDate assigned_at);
 
     //• interns and their projects
     @Query("select ip.intern.internName, ip.project.projectName from InternProject ip")
     List<Object[]> findAllInternProjects();
-
-
 
 
 }

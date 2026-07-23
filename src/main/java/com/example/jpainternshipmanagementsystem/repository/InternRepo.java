@@ -46,14 +46,14 @@ public interface InternRepo extends JpaRepository<Intern, Integer> {
 
     //Optional Projection Exercise using DTO
     @Query("""
-    select new com.example.jpainternshipmanagementsystem.dto.SpecialDetailsDTO(
-        i.internName,
-        i.internEmail,
-        i.track.trackName,
-        i.mentor.mentorName
-    )
-    from Intern i
-    """)
+            select new com.example.jpainternshipmanagementsystem.dto.SpecialDetailsDTO(
+                i.internName,
+                i.internEmail,
+                i.track.trackName,
+                i.mentor.mentorName
+            )
+            from Intern i
+            """)
     List<SpecialDetailsDTO> findSpecialDetails();
 
     // indexes

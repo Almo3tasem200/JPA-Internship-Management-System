@@ -9,11 +9,11 @@ import java.util.List;
 
 public interface ProjectRepo extends JpaRepository<Project, Integer> {
 
-    List<Project> findProjectByStatus(String status);
+    List<Project> findProjectByStatus(Project.ProjectStatus status);
 
     List<Project> findProjectByProjectName(String projectName);
 
-    int countProjectByStatus(String status);
+    Long countByStatus(Project.ProjectStatus status);
 
     @Query("Select projectName FROM Project ")
     List<Intern> findAllProjects();

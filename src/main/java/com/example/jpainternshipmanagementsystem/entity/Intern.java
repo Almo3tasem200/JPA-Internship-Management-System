@@ -2,8 +2,6 @@ package com.example.jpainternshipmanagementsystem.entity;
 
 
 import jakarta.persistence.*;
-import org.springframework.data.domain.Sort;
-import org.springframework.data.jdbc.repository.query.Query;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -47,5 +45,9 @@ public class Intern {
 
     public void setMentor(Mentor mentor) {
         this.mentor = mentor;
+    }
+
+    public String getInternName() {
+        return internName;
     }
 }
