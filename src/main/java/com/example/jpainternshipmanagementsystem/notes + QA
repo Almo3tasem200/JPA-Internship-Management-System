@@ -1,0 +1,159 @@
+* Table names:
+    - intern - track - mentor - project
+    - intern_project - submission
+
+* Primary keys:
+    - internId - trackId - mentorId - projectId
+    - (internId,projectId) - submissionId
+
+* Relations:
+    - (intern) Many to One (track)
+    - (intern) Many to One (mentor)
+    - (intern) Many to Many (project) --> (intern_project)
+    - (submission) Many to One (intern_project)
+
+* Foreign keys:
+    - intern: trackId & mentorId
+    - intern_project: internId & projectId
+    - submission: (internId,projectId)
+
+* Unique constraints:
+    - internEmail - mentorEmail - trackName - projectName
+
+* Nullable columns:
+    - intern: mentorId
+
+* Check constraints:
+    - check (status in ('planned', 'active', 'completed'));
+    - check (score between 0 and 100)
+
+* Indexes:
+    - idx_intern_track_id
+    - idx_intern_mentor_id
+    - idx_internProject_project_id
+    - idx_status
+
+*  sample inserted data
+    1	Sara Ahmed	sara@example.com	1	1	2026-07-01
+    4	Youssef Tarek	youssef@example.com		3	2026-07-01
+    7	Mohamed Khaled	khaled@email.com		2	2026-07-02
+    9	Moatasem	Moatasem@example.com	2	1	2026-07-01
+    2	Omar Nabil	omar@example.com		1	2026-07-01
+    3	Laila Samir	laila@example.com		2	2026-07-01
+    10	Fady Shady	fady@example.ecom	2	1	2026-08-02
+    14	Rana Khaled	rana2@example.com	2	2	2027-01-01
+
+
+* Map Intern Relationships
+  In the SQL schema:
+  • interns.track_id references tracks(id)
+  • interns.mentor_id references mentors(id)
+
+    Questions to think about
+    • which relationship annotation is correct?  Many-to-One for both.
+    • which one is optional? mentorId.
+    • which side owns the relationship? intern side.
+
+
+
+Task 8:
+    intern_project should be mapped as an Explicit entity
+      because it has an additional column "assigned_at" for each assignment(intern_project)
+
+Task 11:
+    • what relationships should be mapped?
+            Many submissions to one assignment (composite pk (internID, projectId))
+
+    • what Java types should be used?
+            InternProject for (internId, projectId) as a foreign key
+            LocalDateTime for submittedAt
+            int for score
+
+Task 17 — Constraint Awareness:
+    Unique constraints:
+       Ex.: @Column(name = "projectname", nullable = false, unique = true)
+            private String projectName;
+        = projectname VARCHAR unique not null
+
+    foreign keys:
+      Ex.:  @ManyToOne(optional = false, fetch = FetchType.LAZY)
+            @JoinColumn(name = "trackid")
+            private Track track;
+            = trackid int not null,
+                  foreign key(trackid) REFERENCES track(trackid)
+
+    check constraints:
+       Ex.: @Min(0)
+            @Max(100)
+            @Column(name = "score", nullable = false)
+            private int score;
+            =  check (score between 0 and 100)
+
+          - public enum ProjectStatus {
+                    planned,
+                    active,
+                    completed
+                }
+                @Enumerated(EnumType.STRING)
+                @Column(name = "status",nullable = false)
+                private ProjectStatus  status;
+                = check (status IN ('planned','active','completed'))
+
+    Composite Primary key:
+        @Embeddable
+        public class InternProjectKey implements Serializable {
+
+            @Column(name = "internid", nullable = false)
+            private int internId;
+            @Column(name = "projectid", nullable = false)
+            private int projectId;
+
+                }
+        @Entity
+        @Table(name = "intern_project")
+        public class InternProject {
+            @EmbeddedId
+            private InternProjectKey id;
+
+            @ManyToOne(optional = false, fetch = FetchType.LAZY)
+            @MapsId("internId") //Embedded primary key
+            @JoinColumn(name = "internid")
+            private Intern intern;
+
+
+            @ManyToOne(optional = false, fetch = FetchType.LAZY)
+            @MapsId("projectId") //Embedded primary key
+            @JoinColumn(name = "projectid")
+            private Project project;
+            @Column(name = "assigned_at", nullable = false)
+            private LocalDate assignedAt;
+            }
+            = CREATE TABLE intern_project (
+                  internid INT,
+                  projectid INT,
+                  assigned_date DATE,
+
+                  PRIMARY KEY (internid, projectid)
+              );
+
+Task 18 — Index Awareness
+        - idx_intern_track_id
+        - idx_intern_mentor_id
+        - idx_internProject_project_id
+        - idx_status
+  = We should create indexes to increase performance in our
+    persistence layer.
+    Indexes allow the database to find matching records
+    faster instead of scanning the entire table.
+    For example, when searching interns by track_id or mentor_id,
+    the database can directly use the index to locate the required rows,
+    which makes repository queries faster,
+    especially when the tables contain a large amount of data.
+
+  == @Table(name = "intern",
+             indexes =
+                     {
+                             @Index(name = "idx_intern_track_id", columnList = "trackId"),
+                             @Index(name = "idx_intern_mentor_id", columnList = "mentorId")
+                     }
+     )

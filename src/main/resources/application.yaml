@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: JPA Internship Management System
+
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: 12345
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
